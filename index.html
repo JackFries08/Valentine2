@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Will You Be My Valentine?</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      text-align: center;
+      background: white;
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 30px;
+      z-index: 2;
+    }
+
+    .buttons {
+      position: relative;
+      z-index: 2;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 15px 30px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    #yes {
+      margin-right: 20px;
+    }
+
+    #no {
+      position: fixed;
+      z-index: 3;
+    }
+
+    /* HEARTS */
+    .heart {
+      position: fixed;
+      top: -30px;
+      animation: fall linear forwards;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="question">Will you be my Valentine? ❤️</h1>
+
+  <div class="buttons">
+    <button id="yes" onclick="yesClicked()">Yes</button>
+    <button id="no" onclick="noClicked()">No</button>
+  </div>
+
+  <script>
+    let yesSize = 20;
+    let noClicks = 0;
+
+    const phrases = [
+      "Are you sure?",
+      "Really sure?",
+      "Last chance"
+    ];
+
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+
+    function noClicked() {
+      // YES grows 5x
+      yesSize *= 5;
+      yesBtn.style.fontSize = yesSize + "px";
+
+      // Text change
+      if (noClicks < phrases.length) {
+        document.getElementById("question").innerText = phrases[noClicks];
+      } else {
+        document.getElementById("question").innerText = "Last chance";
+      }
+      noClicks++;
+
+      moveNoButton();
+    }
+
+    function moveNoButton() {
+      const padding = 20;
+
+      const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+      const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+      let x, y, overlap;
+
+      do {
+        x = Math.random() * maxX + padding;
+        y = Math.random() * maxY + padding;
+
+        const noRect = noBtn.getBoundingClientRect();
+        const yesRect = yesBtn.getBoundingClientRect();
+
+        overlap = !(
+          x + noRect.width < yesRect.left ||
+          x > yesRect.right ||
+          y + noRect.height < yesRect.top ||
+          y > yesRect.bottom
+        );
+      } while (overlap);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    function yesClicked() {
+      document.body.innerHTML = "<h1>YAY!! 💖💖💖</h1>";
+      setInterval(createHeart, 100);
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "❤️";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 20 + "px";
+      heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+  </script>
+
+</body>
+</html>
+
+
